@@ -7,8 +7,7 @@ import {
   Phone,
   Sparkles,
 } from 'lucide-react';
-import { PRODUCTS } from '../data/products';
-import { getCategoryName } from '../data/categories';
+import { useCatalogContext } from '../context/CatalogContext';
 import { STORE_CONFIG } from '../config/store';
 import {
   buildProductEnquiryUrl,
@@ -20,7 +19,8 @@ import { ProductCard } from '../components/ProductCard';
 
 export function ProductDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const product = PRODUCTS.find((p) => p.id === id);
+  const { products, getCategoryName } = useCatalogContext();
+  const product = products.find((p) => p.id === id);
 
   if (!product) {
     return (
@@ -46,7 +46,7 @@ export function ProductDetailPage() {
   const discountPercent = getDiscountPercent(product);
   const hasDiscount = discountPercent > 0 && product.discountPrice !== undefined;
 
-  const relatedProducts = PRODUCTS.filter(
+  const relatedProducts = products.filter(
     (p) => p.category === product.category && p.id !== product.id
   ).slice(0, 3);
 

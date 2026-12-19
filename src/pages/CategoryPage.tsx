@@ -7,8 +7,7 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react';
-import { getCategoryBySlug } from '../data/categories';
-import { PRODUCTS } from '../data/products';
+import { useCatalogContext } from '../context/CatalogContext';
 import type { FilterState, SortOption } from '../types/product';
 import {
   countActiveFilters,
@@ -25,6 +24,7 @@ import { MobileFilterSheet } from '../components/MobileFilterSheet';
 
 export function CategoryPage() {
   const { slug } = useParams<{ slug: string }>();
+  const { products, getCategoryBySlug } = useCatalogContext();
   const category = getCategoryBySlug(slug);
 
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
@@ -38,8 +38,8 @@ export function CategoryPage() {
   }, [slug]);
 
   const categoryProducts = useMemo(
-    () => PRODUCTS.filter((p) => p.category === slug),
-    [slug]
+    () => products.filter((p) => p.category === slug),
+    [products, slug]
   );
 
   const colors = useMemo(

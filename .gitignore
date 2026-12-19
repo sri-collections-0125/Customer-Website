@@ -6,6 +6,11 @@ dist/
 dist-ssr/
 *.local
 
+# Environment variables
+.env
+.env.*
+!.env.example
+
 # Editor / OS
 .vscode/
 .idea/

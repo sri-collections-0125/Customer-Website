@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, X, ArrowRight } from 'lucide-react';
-import { PRODUCTS } from '../data/products';
-import { getCategoryName } from '../data/categories';
+import { useCatalogContext } from '../context/CatalogContext';
 import { formatINR, getEffectivePrice } from '../utils/format';
 
 interface SearchModalProps {
@@ -11,6 +10,7 @@ interface SearchModalProps {
 }
 
 export function SearchModal({ isOpen, onClose }: SearchModalProps) {
+  const { products, getCategoryName } = useCatalogContext();
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -37,8 +37,8 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return PRODUCTS.slice(0, 6);
-    return PRODUCTS.filter(
+    if (!q) return products.slice(0, 6);
+    return products.filter(
       (p) =>
         p.name.toLowerCase().includes(q) ||
         p.fabric.toLowerCase().includes(q) ||
@@ -46,7 +46,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         getCategoryName(p.category).toLowerCase().includes(q) ||
         p.description.toLowerCase().includes(q)
     );
-  }, [query]);
+  }, [query, products, getCategoryName]);
 
   if (!isOpen) return null;
 

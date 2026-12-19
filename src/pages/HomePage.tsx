@@ -8,25 +8,26 @@ import {
   Truck,
 } from 'lucide-react';
 import { STORE_CONFIG } from '../config/store';
-import { CATEGORIES } from '../data/categories';
-import { PRODUCTS } from '../data/products';
+import { useCatalogContext } from '../context/CatalogContext';
 import { ProductCard } from '../components/ProductCard';
 import { buildGeneralWhatsAppUrl, getTelUrl } from '../utils/format';
 
 export function HomePage() {
+  const { categories, products } = useCatalogContext();
+
   const newArrivals = [
-    PRODUCTS.find((p) => p.id === 'saree-1')!,
-    PRODUCTS.find((p) => p.id === 'half-saree-2')!,
-    PRODUCTS.find((p) => p.id === 'dress-1')!,
-    PRODUCTS.find((p) => p.id === 'jewellery-3')!,
-  ].filter(Boolean);
+    products.find((p) => p.id === 'saree-1'),
+    products.find((p) => p.id === 'half-saree-2'),
+    products.find((p) => p.id === 'dress-1'),
+    products.find((p) => p.id === 'jewellery-3'),
+  ].filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   const featuredProducts = [
-    PRODUCTS.find((p) => p.id === 'saree-2')!,
-    PRODUCTS.find((p) => p.id === 'half-saree-1')!,
-    PRODUCTS.find((p) => p.id === 'dress-2')!,
-    PRODUCTS.find((p) => p.id === 'jewellery-1')!,
-  ].filter(Boolean);
+    products.find((p) => p.id === 'saree-2'),
+    products.find((p) => p.id === 'half-saree-1'),
+    products.find((p) => p.id === 'dress-2'),
+    products.find((p) => p.id === 'jewellery-1'),
+  ].filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   return (
     <div className="bg-[#FAEDCD]">
@@ -36,6 +37,8 @@ export function HomePage() {
           <img
             src="./images/hero-banner.jpg"
             alt="Sri Collection Indian Ethnic Silk Saree"
+            fetchPriority="high"
+            decoding="async"
             className="absolute inset-0 h-full w-full object-cover object-center opacity-90"
           />
           {/* Gradient overlay for warm contrast */}
@@ -147,7 +150,7 @@ export function HomePage() {
         </div>
 
         <div className="grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4">
-          {CATEGORIES.map((category) => (
+          {categories.map((category) => (
             <Link
               key={category.slug}
               to={`/category/${category.slug}`}
@@ -302,7 +305,7 @@ export function HomePage() {
               className="inline-flex items-center gap-2 rounded-full border border-[#71816D] bg-[#FAEDCD] px-6 py-3 text-sm font-semibold text-[#2C332B] transition-colors hover:bg-[#71816D] hover:text-[#FAEDCD]"
             >
               <Phone className="h-4 w-4" />
-              <span>Call {STORE_CONFIG.phoneDisplay}</span>
+              <span>Call Us</span>
             </a>
           </div>
         </div>
